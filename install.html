@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Installing DriveHaven</title>
+<style>body{font:17px/1.55 -apple-system,system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1d1d1f}h1{font-size:2rem}h2{margin-top:2rem}a{color:#0a64c8}pre{background:#f3f3f5;padding:.8rem 1rem;border-radius:8px;overflow-x:auto}small{color:#555}li{margin:.3rem 0}@media(prefers-color-scheme:dark){body{background:#1c1c1e;color:#f2f2f7}a{color:#6cb2ff}pre{background:#2a2a2d}small{color:#aaa}}</style></head><body>
+<p><a href="/">&larr; DriveHaven</a></p>
+<h1>Installing DriveHaven (takes about 10 minutes)</h1>
+<p>DriveHaven is not yet signed with an Apple developer certificate, so macOS shows extra warnings the first time. They are normal for this release. Nothing here weakens your Mac beyond what the steps say.</p>
+<h2>Before you start</h2>
+<ul>
+<li>You need a Mac running macOS 13 or later, and an administrator password.</li>
+<li>You need an internet connection <strong>for the install only</strong>. DriveHaven itself works offline afterwards.</li>
+</ul>
+<h2>Step 1. Install macFUSE (free, from its own website)</h2>
+<p>DriveHaven needs a free component called macFUSE. Its licence does not let us install it for you, so you do it yourself.</p>
+<ol>
+<li>Go to <a href="https://macfuse.github.io">https://macfuse.github.io</a> and download the latest version.</li>
+<li>Open the downloaded file and run the installer.</li>
+<li>When macOS says a system extension was blocked, open <strong>System Settings → Privacy &amp; Security</strong>, scroll down and press <strong>Allow</strong> next to the macFUSE message. Enter your password. Restart the Mac when asked.</li>
+</ol>
+<h2>Step 2. Run the DriveHaven installer</h2>
+<ol>
+<li>Open the DriveHaven disk image you downloaded.</li>
+<li>Right-click (or Control-click) <strong>Install DriveHaven</strong> and choose <strong>Open</strong>. Then press <strong>Open</strong> again in the box that appears. (A normal double-click only shows a warning with no Open button, because the app is not yet signed.)</li>
+<li>A Terminal window opens and runs the install, which takes a few minutes. If macOS asks whether "applet" may control Terminal, press Allow. If it offers to install the Xcode command line tools, say yes (one time only).</li>
+<li>Enter your password when asked. The installer sets up the background service and the menu bar app. It also downloads two helper programs (Homebrew and the NTFS helper) from their own websites; this is the only time DriveHaven uses the internet.</li>
+</ol>
+<h2>Step 3. If the menu bar icon does not appear</h2>
+<p>macOS may have blocked the menu bar app because it came from the internet. Open <strong>Terminal</strong> (press Command-Space, type Terminal, press Return), paste this line exactly, and press Return:</p>
+<pre><code>
+sudo xattr -dr com.apple.quarantine "/Applications/DriveHaven.app" &amp;&amp; open "/Applications/DriveHaven.app"
+</code></pre>
+<p>It asks for your password (nothing shows as you type; that is normal). The drive icon should now appear at the top right of your screen.</p>
+<h2>Step 4. Say yes to the permission boxes</h2>
+<p>macOS asks for a few permissions as you use DriveHaven. Each one is used for the thing it says and nothing else:</p>
+<ul>
+<li><strong>Files on a removable volume:</strong> to see whether a drive is writable.</li>
+<li><strong>Control Finder:</strong> to close Finder windows that keep a drive busy when you eject.</li>
+<li><strong>Notifications:</strong> for "drive is safe to unplug" and drive-health alerts.</li>
+</ul>
+<h2>Step 4b. Give the helpers Full Disk Access (one time)</h2>
+<p>macOS keeps drives behind its strictest privacy lock. DriveHaven's helper programs need to be on the Full Disk Access list so they can open an NTFS drive. They all have names that start with <strong>drivehaven-</strong>, so you can tell them from everything else. Without this step DriveHaven cannot write to NTFS drives.</p>
+<ol>
+<li>Open <strong>System Settings → Privacy &amp; Security → Full Disk Access</strong>.</li>
+<li>Press the <strong>+</strong> button at the bottom of the list and enter your password or use Touch ID.</li>
+<li>In the file window press <strong>Command-Shift-G</strong>, paste the first path below, press Return, then press <strong>Open</strong>. Repeat for each path.</li>
+<li>Check that every switch in the list is on.</li>
+</ol>
+<pre><code>
+/usr/local/libexec/ntfsmanager/drivehaven-engine-fast
+/usr/local/libexec/ntfsmanager/std/drivehaven-engine-standard
+/usr/local/libexec/ntfsmanager/drivehaven-repair
+/usr/local/libexec/ntfsmanager/drivehaven-startup-check
+/usr/local/libexec/ntfsmanager/drivehaven-drive-reader
+/usr/local/libexec/ntfsmanager/drivehaven-ntfs-checker
+/usr/local/bin/ntfsmanager
+</code></pre>
+<p>If macOS offers "Quit &amp; Reopen", you can ignore it. What each one does: <em>engine-fast</em> and <em>engine-standard</em> read and write NTFS drives, <em>repair</em> fixes a drive Windows left unclean, <em>startup-check</em> spots drives left in Windows Fast Startup, <em>drive-reader</em> powers the health check and rescue, <em>ntfs-checker</em> checks a drive for errors, and <em>ntfsmanager</em> is the DriveHaven service itself.</p>
+<h2>Step 5. Add your licence key (paid tools only)</h2>
+<p>The free tools work straight away. When you buy a paid tool, we email you a licence key that starts with DH1-.</p>
+<ol>
+<li>Click the DriveHaven drive icon in the menu bar and choose <strong>Licence key…</strong>. (If you open a paid tool without a key, the same window opens for you.)</li>
+<li>Paste the key from your email and press <strong>Add key</strong>.</li>
+<li>The first time you use a paid tool, DriveHaven contacts our licence service once to activate this Mac, so you need an internet connection that one time. After that it keeps working without the internet.</li>
+</ol>
+<p>A key works on up to 2 Macs you own or use. Lost the email? Write to <a href="mailto:drivehaven@agentprime.co.uk">drivehaven@agentprime.co.uk</a> with the address you paid with.</p>
+<h2>Check that it works</h2>
+<p>Plug in a Windows (NTFS) drive. Within a few seconds it should appear in the menu bar list as writable. USB pen drives and SD, microSD or camera cards (usually formatted exFAT or FAT32) are read and written by macOS itself, and appear in the same list with DriveHaven's eject, health and copy tools. If it does not, choose <strong>View Log</strong> from the menu and send it to <a href="mailto:drivehaven@agentprime.co.uk">drivehaven@agentprime.co.uk</a>.</p>
+<h2>To remove it later</h2>
+<p>Run the uninstaller from the same disk image. It removes the services and the app and keeps your own files untouched.</p>
+<p><small><a href="licence.html">Licence agreement</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy notice</a></small></p>
+<p><small>DriveHaven is a product of AgentPrime Ltd (England and Wales, company number 17073425).</small></p>
+</body></html>
