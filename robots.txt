@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://drivehaven.github.io/sitemap.xml

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disk not ejected properly on a Mac: why it happens and how to stop it</title>
+<meta name="description" content="Why your Mac says a disk was not ejected properly, what is safe to do about it, and how to stop it coming back. Plain steps, no jargon.">
+<link rel="canonical" href="https://drivehaven.github.io/disk-not-ejected-properly.html">
+<style>body{font:17px/1.55 -apple-system,system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1d1d1f}h1{font-size:2rem}h2{margin-top:2rem}a{color:#0a64c8}pre{background:#f3f3f5;padding:.8rem 1rem;border-radius:8px;overflow-x:auto}small{color:#555}li{margin:.3rem 0}@media(prefers-color-scheme:dark){body{background:#1c1c1e;color:#f2f2f7}a{color:#6cb2ff}pre{background:#2a2a2d}small{color:#aaa}}</style></head><body>
+<p><a href="/">&larr; DriveHaven</a></p>
+<h1>"Disk not ejected properly" on a Mac: why it happens and how to stop it</h1>
+<p>You see this message when a drive, USB stick or memory card disappears from your Mac without being closed down first. Usually nothing is lost. But if it keeps happening, something is wrong, and the steps below find out what.</p>
+
+<h2>What the message means</h2>
+<p>Before a drive is unplugged, your Mac finishes writing and marks it "clean". If the drive vanishes before that, macOS cannot be sure the last changes were saved, so it warns you. The files you saved long ago are almost always fine. A file you were copying at the moment it happened may be incomplete.</p>
+
+<h2>The usual causes</h2>
+<ul>
+<li><strong>You pulled the cable</strong> without pressing Eject first.</li>
+<li><strong>The Mac went to sleep</strong> (closing the lid counts) while the drive was still attached. Some drives do not wake up cleanly.</li>
+<li><strong>The drive lost power for a moment.</strong> Bus-powered drives, long or cheap cables and USB hubs are the usual culprits.</li>
+<li><strong>An app was still using the drive</strong> when you tried to eject, so the eject failed ("couldn't be ejected because a program is using it") and you unplugged anyway.</li>
+</ul>
+
+<h2>What to do, in order</h2>
+<ol>
+<li><strong>Always eject first.</strong> In Finder, press the eject button next to the drive, or drag it to the Bin. Wait until it disappears from the sidebar before unplugging.</li>
+<li><strong>Plug straight into the Mac</strong>, not through a hub, and try a different cable and a different port. A bad cable is the most common cause of drives dropping out.</li>
+<li><strong>Eject before closing the lid</strong> or putting the Mac to sleep, if the drive is not one you leave connected all the time.</li>
+<li><strong>If a Mac with a desktop power setting has "Put hard disks to sleep when possible" switched on</strong> (System Settings, Energy), try switching it off for drives that vanish after sitting idle.</li>
+<li><strong>Check the drive.</strong> Open Disk Utility, choose the drive, press First Aid. If it reports problems it cannot fix, copy your files off before doing anything else.</li>
+</ol>
+
+<h2>When the eject itself fails ("a program is using it")</h2>
+<p>Something still has a file open on the drive. Common ones are Spotlight indexing the drive, a photo or backup app, or a Finder window. You can find out what by opening Terminal and typing <code>lsof /Volumes/NAMEOFDRIVE</code> (use your drive's name). The list shows the programs holding it open. Quit them, then eject again. Forcing it without doing this is what usually triggers the warning.</p>
+
+<h2>How DriveHaven helps</h2>
+<ul>
+<li><strong>Free:</strong> the basic eject in the menu bar, and clear drive status.</li>
+<li><strong>Eject Doctor and Copy Guard (£4.99, paid):</strong> when a drive will not eject, it shows what is holding it open and closes it down properly, so you do not have to use Terminal. Copy Guard keeps your Mac awake until a copy finishes, then ejects the drive for you.</li>
+</ul>
+<p><a href="https://github.com/drivehaven/drivehaven.github.io/releases/latest/download/DriveHaven.dmg"><strong>Download DriveHaven</strong></a> (free to download, macOS 13 or later) &nbsp;·&nbsp; <a href="https://buy.polar.sh/polar_cl_xviTl8BkgT8uZN6n0oYcrrAcQLz4YLIerSmb52nUkCw">Buy Eject Doctor and Copy Guard, £4.99</a></p>
+<p><small>No telemetry, no subscription. Paid tools need the internet once, to activate. Payments are handled by Polar, who work out any tax at checkout.</small></p>
+<p><small><a href="index.html">DriveHaven home</a> &nbsp;·&nbsp; <a href="install.html">Install guide</a> &nbsp;·&nbsp; <a href="licence.html">Licence agreement</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy notice</a></small></p>
+<p><small>DriveHaven is a product of AgentPrime Ltd (England and Wales, company number 17073425).</small></p>
+</body></html>

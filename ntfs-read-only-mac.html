@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows (NTFS) drive read-only on a Mac: how to write to it</title>
+<meta name="description" content="Why your Mac can open an NTFS drive but not save to it, and every way to fix that: copy off, reformat, paid drivers, or free read and write with DriveHaven.">
+<link rel="canonical" href="https://drivehaven.github.io/ntfs-read-only-mac.html">
+<style>body{font:17px/1.55 -apple-system,system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1d1d1f}h1{font-size:2rem}h2{margin-top:2rem}a{color:#0a64c8}pre{background:#f3f3f5;padding:.8rem 1rem;border-radius:8px;overflow-x:auto}small{color:#555}li{margin:.3rem 0}@media(prefers-color-scheme:dark){body{background:#1c1c1e;color:#f2f2f7}a{color:#6cb2ff}pre{background:#2a2a2d}small{color:#aaa}}</style></head><body>
+<p><a href="/">&larr; DriveHaven</a></p>
+<h1>Windows (NTFS) drive is read-only on a Mac: how to write to it</h1>
+<p>You plug in a Windows drive. You can open the files, but you cannot save, copy onto, rename or delete anything. This is normal: a Mac can <em>read</em> Windows (NTFS) drives, but out of the box it will not <em>write</em> to them. Here are your choices, from simplest to most flexible.</p>
+
+<h2>First: is it really NTFS?</h2>
+<p>Select the drive in Finder and press Command-I (Get Info). Look at "Format". If it says NTFS, read on. If it says something else (exFAT, FAT32, APFS), the cause is different: check the "Sharing &amp; Permissions" section at the bottom of the same window, or a small lock switch on an SD card.</p>
+
+<h2>Your choices</h2>
+<ol>
+<li><strong>Copy the files off, change them on the Mac, copy them back.</strong> Free, works with nothing installed, awkward for a big drive you use every day.</li>
+<li><strong>Erase the drive and format it as exFAT.</strong> exFAT works on both Mac and Windows. But it <strong>wipes the drive</strong>, so copy everything off first. Not an option for a drive Windows needs as NTFS.</li>
+<li><strong>Install a paid NTFS driver.</strong> Paragon NTFS, Tuxera NTFS and iBoysoft NTFS for Mac are the well-known ones. They work, and they cost money.</li>
+<li><strong>Use a free driver.</strong> The open-source NTFS-3G driver does the same job. Doing it yourself in Terminal is fiddly. That is what DriveHaven wraps up for you.</li>
+</ol>
+
+<h2>Free NTFS read and write with DriveHaven</h2>
+<p>DriveHaven uses the NTFS-3G engine behind a small menu bar app. When you plug in an NTFS drive it mounts it for reading and writing by itself. No Terminal, and no erasing. It is <strong>free</strong>, for hard drives, SSDs and big sticks. It needs the free macFUSE component, which you install once: the <a href="install.html">install guide</a> takes about 10 minutes and walks through the macOS permission prompts.</p>
+
+<h2>If the drive still says read-only</h2>
+<ul>
+<li><strong>Windows left it "not shut down".</strong> If the drive was last used on a Windows PC with Fast Startup on, the drive can be left in a half-closed state. Plug it back into Windows, shut Windows down fully (hold Shift while choosing Shut down, or turn Fast Startup off), then try the Mac again.</li>
+<li><strong>The drive has errors.</strong> A drive Windows flagged as needing a check may open read-only. Run the check on a Windows PC (right-click the drive, Properties, Tools, Check), or use the paid Deep check in DriveHaven to look for damage without changing anything.</li>
+<li><strong>It is protected by a physical switch.</strong> SD cards have a small lock slider on the side.</li>
+</ul>
+<p><a href="https://github.com/drivehaven/drivehaven.github.io/releases/latest/download/DriveHaven.dmg"><strong>Download DriveHaven</strong></a> (free to download, macOS 13 or later) &nbsp;·&nbsp; <a href="install.html">Install guide</a></p>
+<p><small>No telemetry, no subscription, no account for the free tools. Our changes to the open-source engine are published at <a href="https://github.com/drivehaven/engine-source">github.com/drivehaven/engine-source</a>.</small></p>
+<p><small><a href="index.html">DriveHaven home</a> &nbsp;·&nbsp; <a href="install.html">Install guide</a> &nbsp;·&nbsp; <a href="licence.html">Licence agreement</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy notice</a></small></p>
+<p><small>DriveHaven is a product of AgentPrime Ltd (England and Wales, company number 17073425).</small></p>
+</body></html>
