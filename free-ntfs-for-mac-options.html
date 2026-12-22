@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free ways to write to an NTFS drive on a Mac: what works and what to watch for</title>
+<meta name="description" content="Every free way to read and write Windows (NTFS) drives on a Mac: copying off, reformatting, NTFS-3G by hand, Mounty and DriveHaven, with the trade-offs of each.">
+<link rel="canonical" href="https://drivehaven.github.io/free-ntfs-for-mac-options.html">
+<style>body{font:17px/1.55 -apple-system,system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1d1d1f}h1{font-size:2rem}h2{margin-top:2rem}a{color:#0a64c8}pre{background:#f3f3f5;padding:.8rem 1rem;border-radius:8px;overflow-x:auto}small{color:#555}li{margin:.3rem 0}@media(prefers-color-scheme:dark){body{background:#1c1c1e;color:#f2f2f7}a{color:#6cb2ff}pre{background:#2a2a2d}small{color:#aaa}}</style></head><body>
+<p><a href="/">&larr; DriveHaven</a></p>
+<h1>Free ways to write to an NTFS drive on a Mac</h1>
+<p>A Mac reads Windows (NTFS) drives but will not write to them out of the box. Paying for a driver is not the only answer. Here are the free routes, and what each costs you in time and risk.</p>
+
+<h2>1. Copy the files off and back</h2>
+<p>Free, nothing to install, and no risk to the drive. Awkward if you use the drive daily.</p>
+
+<h2>2. Reformat the drive as exFAT</h2>
+<p>exFAT works on both Mac and Windows without any extra software. But <strong>it erases the drive</strong>, so copy everything off first, and it is no use if a Windows PC needs the drive to stay NTFS (for example a Windows system drive).</p>
+
+<h2>3. The open-source NTFS-3G driver, by hand</h2>
+<p>NTFS-3G is the free driver most other free tools are built on. It needs macFUSE too, and then Terminal commands to mount each drive. It works, but it is fiddly, and a wrong command on the wrong drive can cause harm. It does not cope with Windows Fast Startup drives for you.</p>
+
+<h2>4. Mounty</h2>
+<p>Mounty is a free menu bar tool that remounts NTFS drives for writing. Reports disagree on which recent macOS versions it still supports, so check its own page for your macOS before relying on it. Users also report slowness and occasional problems with very large copies. Treat it as fine for occasional small jobs.</p>
+
+<h2>5. DriveHaven</h2>
+<p>DriveHaven wraps NTFS-3G in a menu bar app. It mounts an NTFS drive for reading and writing when you plug it in, holds a Windows Fast Startup drive read-only with a notice explaining the fix, and repairs a drive that was only unplugged unsafely. It is free for NTFS. It needs macFUSE and about 10 minutes of set-up (<a href="install.html">install guide</a>).</p>
+
+<h2>Which to choose</h2>
+<table>
+<tr><th>If you...</th><th>Choose</th></tr>
+<tr><td>need to change one file, once</td><td>Copy off and back</td></tr>
+<tr><td>do not need the drive to stay NTFS</td><td>Reformat to exFAT, after copying off</td></tr>
+<tr><td>write to NTFS drives regularly and want it automatic</td><td>DriveHaven, or a paid driver if you want the simplest set-up</td></tr>
+<tr><td>are happy with Terminal</td><td>NTFS-3G by hand</td></tr>
+</table>
+<p>Compare the paid drivers too: <a href="drivehaven-vs-paragon-ntfs-for-mac.html">Paragon</a>, <a href="drivehaven-vs-tuxera-ntfs-for-mac.html">Tuxera</a>, <a href="drivehaven-vs-iboysoft-ntfs-for-mac.html">iBoysoft</a>.</p>
+<p><a href="https://github.com/drivehaven/drivehaven.github.io/releases/latest/download/DriveHaven.dmg"><strong>Download DriveHaven</strong></a> (free to download, macOS 13 or later) &nbsp;·&nbsp; <a href="ntfs-read-only-mac.html">All the ways to write to an NTFS drive on a Mac</a></p>
+<p><small>Our changes to the open-source engine are published at <a href="https://github.com/drivehaven/engine-source">github.com/drivehaven/engine-source</a>. DriveHaven is made by a competitor of the paid products named here.</small></p>
+<p><small>No telemetry, no subscription. The free tools need no account. Paid tools need the internet once, to activate. Payments are handled by Polar, who work out any tax at checkout.</small></p>
+<p><small><a href="index.html">DriveHaven home</a> &nbsp;·&nbsp; <a href="install.html">Install guide</a> &nbsp;·&nbsp; <a href="licence.html">Licence agreement</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy notice</a></small></p>
+<p><small>DriveHaven is a product of AgentPrime Ltd (England and Wales, company number 17073425).</small></p>
+</body></html>
