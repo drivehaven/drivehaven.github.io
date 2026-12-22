@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to make a Windows install USB stick on a Mac</title>
+<meta name="description" content="How to put a Windows ISO on a USB stick that a PC can boot from, using a Mac. What you need, the 4 GB file problem, and the options.">
+<link rel="canonical" href="https://drivehaven.github.io/make-windows-install-usb-on-mac.html">
+<style>body{font:17px/1.55 -apple-system,system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1d1d1f}h1{font-size:2rem}h2{margin-top:2rem}a{color:#0a64c8}pre{background:#f3f3f5;padding:.8rem 1rem;border-radius:8px;overflow-x:auto}small{color:#555}li{margin:.3rem 0}@media(prefers-color-scheme:dark){body{background:#1c1c1e;color:#f2f2f7}a{color:#6cb2ff}pre{background:#2a2a2d}small{color:#aaa}}</style></head><body>
+<p><a href="/">&larr; DriveHaven</a></p>
+<h1>How to make a Windows install USB stick on a Mac</h1>
+<p>You need to install or repair Windows on a PC, and the only computer to hand is a Mac. You can make the stick on the Mac. Here is what you need and what gets in the way.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>A <strong>USB stick of 8 GB or more.</strong> Everything on it will be erased.</li>
+<li>A <strong>Windows ISO file</strong>, which you download free from Microsoft's own Windows download page. We cannot supply one, and you should only use Microsoft's.</li>
+<li>A <strong>licence to use Windows</strong> on the PC you are installing it on.</li>
+</ul>
+
+<h2>The catch: the 4 GB file</h2>
+<p>PCs boot most reliably from a stick formatted as FAT32. But the main install file inside a Windows ISO (<code>install.wim</code>) is often bigger than 4 GB, and FAT32 cannot hold a file that big. The fix is to <strong>split</strong> that file into smaller pieces. This is the step that makes a plain "copy the ISO files across" attempt fail.</p>
+
+<h2>Your options on a Mac</h2>
+<ol>
+<li><strong>Do it by hand in Terminal.</strong> Format the stick as FAT32 (MBR), copy the ISO's contents across, and split <code>install.wim</code> with a free tool called <code>wimlib</code>. It works, and it takes care and several commands.</li>
+<li><strong>Use a Windows PC</strong> and Microsoft's own Media Creation Tool, if you have one.</li>
+<li><strong>Use DriveHaven's Installer stick for Windows</strong> (below).</li>
+</ol>
+
+<h2>How DriveHaven's Installer stick works</h2>
+<p><strong>Installer stick for Windows (bring your own ISO), £4.99, paid.</strong> You give it the ISO you downloaded and an empty FAT32 stick. It copies the files across, splits <code>install.wim</code> into pieces when it is over 4 GB (this uses the free <code>wimlib</code> helper, installed once with Homebrew), then checks the pieces and every copied file. It refuses a stick that already has files on it or does not have enough room,.</p>
+<p><small>This tool is new. Tell us at <a href="mailto:drivehaven@agentprime.co.uk">drivehaven@agentprime.co.uk</a> if a PC will not boot from a stick it made, and we will fix it.</small></p>
+<p><a href="https://github.com/drivehaven/drivehaven.github.io/releases/latest/download/DriveHaven.dmg"><strong>Download DriveHaven</strong></a> (free to download, macOS 13 or later) &nbsp;·&nbsp; <a href="https://buy.polar.sh/polar_cl_yDKwE1uHP07VwmcyoE2DOtFtMazEkrjwTchlq4GNXSa">Buy Installer stick for Windows, £4.99</a></p>
+<p><small>No telemetry, no subscription. The free tools need no account. Paid tools need the internet once, to activate. Payments are handled by Polar, who work out any tax at checkout.</small></p>
+<p><small><a href="index.html">DriveHaven home</a> &nbsp;·&nbsp; <a href="install.html">Install guide</a> &nbsp;·&nbsp; <a href="licence.html">Licence agreement</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy notice</a></small></p>
+<p><small>DriveHaven is a product of AgentPrime Ltd (England and Wales, company number 17073425).</small></p>
+</body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>"Couldn't be ejected because one or more programs may be using it": what to do</title>
+<meta name="description" content="Your Mac refuses to eject a drive because a program is using it. How to find what is holding it open, quit it, and eject safely without risking your files.">
+<link rel="canonical" href="https://drivehaven.github.io/disk-cant-be-ejected-program-using-it.html">
+<style>body{font:17px/1.55 -apple-system,system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1d1d1f}h1{font-size:2rem}h2{margin-top:2rem}a{color:#0a64c8}pre{background:#f3f3f5;padding:.8rem 1rem;border-radius:8px;overflow-x:auto}small{color:#555}li{margin:.3rem 0}@media(prefers-color-scheme:dark){body{background:#1c1c1e;color:#f2f2f7}a{color:#6cb2ff}pre{background:#2a2a2d}small{color:#aaa}}</style></head><body>
+<p><a href="/">&larr; DriveHaven</a></p>
+<h1>"Couldn't be ejected because one or more programs may be using it": what to do</h1>
+<p>You press eject, and your Mac refuses: <em>"The disk couldn't be ejected because one or more programs may be using it."</em> Something still has a file open on the drive. If you unplug it anyway, you risk the "disk not ejected properly" warning and, if a copy was in progress, a damaged file. Here is how to find the culprit and eject cleanly.</p>
+
+<h2>The usual suspects</h2>
+<ul>
+<li><strong>A Finder window</strong> open on the drive, or a Quick Look preview.</li>
+<li><strong>Spotlight</strong> indexing the drive, particularly just after you plugged it in.</li>
+<li><strong>Photos, Music, a backup app, a cloud sync app, a video editor</strong> or an antivirus scan that was pointed at the drive.</li>
+<li><strong>A Terminal window</strong> whose current folder is on the drive.</li>
+<li><strong>Time Machine</strong>, if the drive is used for backups.</li>
+</ul>
+
+<h2>What to do, in order</h2>
+<ol>
+<li>Close every window and app that has touched the drive, then try again. Wait a minute if Spotlight is still indexing.</li>
+<li>Find out exactly what is holding it. Open <strong>Terminal</strong> and type <code>lsof /Volumes/NAMEOFDRIVE</code> (use your drive's name). The list shows each program and file. Quit those programs.</li>
+<li>Try <strong>Eject</strong> again.</li>
+<li>If it still refuses, <strong>log out and back in</strong>, or restart the Mac, and eject before opening anything.</li>
+<li>Force-ejecting from Terminal is a last resort. It can lose whatever a program was in the middle of writing, so use it only when nothing is copying.</li>
+</ol>
+
+<h2>How DriveHaven helps</h2>
+<p><strong>Eject Doctor and Copy Guard (£4.99, paid)</strong> shows you what is holding the drive open, in plain words and without Terminal, and closes it down properly. Copy Guard keeps your Mac awake until a copy finishes, then ejects the drive for you. The basic eject in the menu bar is free.</p>
+<p><a href="https://github.com/drivehaven/drivehaven.github.io/releases/latest/download/DriveHaven.dmg"><strong>Download DriveHaven</strong></a> (free to download, macOS 13 or later) &nbsp;·&nbsp; <a href="https://buy.polar.sh/polar_cl_xviTl8BkgT8uZN6n0oYcrrAcQLz4YLIerSmb52nUkCw">Buy Eject Doctor and Copy Guard, £4.99</a> &nbsp;·&nbsp; <a href="disk-not-ejected-properly.html">Why "disk not ejected properly" happens</a></p>
+<p><small>No telemetry, no subscription. The free tools need no account. Paid tools need the internet once, to activate. Payments are handled by Polar, who work out any tax at checkout.</small></p>
+<p><small><a href="index.html">DriveHaven home</a> &nbsp;·&nbsp; <a href="install.html">Install guide</a> &nbsp;·&nbsp; <a href="licence.html">Licence agreement</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy notice</a></small></p>
+<p><small>DriveHaven is a product of AgentPrime Ltd (England and Wales, company number 17073425).</small></p>
+</body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>External SSD stuck at 480 Mb/s on a Mac: why it is slow and how to fix it</title>
+<meta name="description" content="Why a fast external SSD runs at USB 2 speed on a Mac, how to check the real link speed in System Information, and what to change.">
+<link rel="canonical" href="https://drivehaven.github.io/external-ssd-slow-480-mbps-mac.html">
+<style>body{font:17px/1.55 -apple-system,system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1d1d1f}h1{font-size:2rem}h2{margin-top:2rem}a{color:#0a64c8}pre{background:#f3f3f5;padding:.8rem 1rem;border-radius:8px;overflow-x:auto}small{color:#555}li{margin:.3rem 0}@media(prefers-color-scheme:dark){body{background:#1c1c1e;color:#f2f2f7}a{color:#6cb2ff}pre{background:#2a2a2d}small{color:#aaa}}</style></head><body>
+<p><a href="/">&larr; DriveHaven</a></p>
+<h1>External SSD stuck at 480 Mb/s on a Mac: why it is slow and how to fix it</h1>
+<p>You bought a fast SSD, but copying to it crawls along at about 30 to 40 megabytes a second. If System Information says <strong>"Up to 480 Mb/s"</strong>, your Mac is talking to the drive over old <strong>USB 2</strong>. A modern SSD on a proper USB 3 link manages several hundred megabytes a second, so something in the chain is holding it back.</p>
+
+<h2>Check the real link speed</h2>
+<ol>
+<li>Hold <strong>Option</strong> and choose the Apple menu, then <strong>System Information</strong>.</li>
+<li>Under <strong>Hardware</strong>, choose <strong>USB</strong> (or <strong>Thunderbolt/USB4</strong>), and select your drive.</li>
+<li>Look at <strong>Speed</strong>. <em>Up to 480 Mb/s</em> is USB 2. <em>Up to 5 Gb/s</em> or <em>10 Gb/s</em> is what an SSD should show.</li>
+</ol>
+
+<h2>Common causes, cheapest first</h2>
+<ul>
+<li><strong>The cable.</strong> The thin cable that came with a phone charger often carries only USB 2. Use the cable that came with the SSD, or one marked for 5 or 10 Gb/s.</li>
+<li><strong>A hub or dock</strong> in between, or the wrong port on it. Plug straight into the Mac.</li>
+<li><strong>An adapter</strong> (USB-C to USB-A) that is USB 2 only.</li>
+<li><strong>The drive's own enclosure or board</strong> is USB 2 only. This does happen with cheap enclosures.</li>
+<li><strong>A port that is limited.</strong> Some older Macs and monitors have USB 2 ports mixed in with fast ones.</li>
+</ul>
+<p>Change one thing at a time, and look at System Information again after each change.</p>
+
+<h2>Measure what you actually get</h2>
+<p>DriveHaven has a <strong>free speed test</strong> in the menu bar app. It writes and reads a test file on your drive and shows the real speed in megabytes a second, so you can see whether your fix worked. It also gives you the drive's health in plain words.</p>
+<p><small>Speeds written here are typical figures, not promises. Real speed depends on the drive, the cable and what else is attached.</small></p>
+<p><a href="https://github.com/drivehaven/drivehaven.github.io/releases/latest/download/DriveHaven.dmg"><strong>Download DriveHaven</strong></a> (free to download, macOS 13 or later)</p>
+<p><small>No telemetry, no subscription. The free tools need no account. Paid tools need the internet once, to activate. Payments are handled by Polar, who work out any tax at checkout.</small></p>
+<p><small><a href="index.html">DriveHaven home</a> &nbsp;·&nbsp; <a href="install.html">Install guide</a> &nbsp;·&nbsp; <a href="licence.html">Licence agreement</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy notice</a></small></p>
+<p><small>DriveHaven is a product of AgentPrime Ltd (England and Wales, company number 17073425).</small></p>
+</body></html>

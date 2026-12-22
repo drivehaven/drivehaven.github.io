@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows Fast Startup locked my drive: how to open it on a Mac</title>
+<meta name="description" content="A Windows drive that opens read-only or will not mount on a Mac is often left half-closed by Windows Fast Startup. How to fix it in two minutes.">
+<link rel="canonical" href="https://drivehaven.github.io/windows-fast-startup-drive-mac.html">
+<style>body{font:17px/1.55 -apple-system,system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1d1d1f}h1{font-size:2rem}h2{margin-top:2rem}a{color:#0a64c8}pre{background:#f3f3f5;padding:.8rem 1rem;border-radius:8px;overflow-x:auto}small{color:#555}li{margin:.3rem 0}@media(prefers-color-scheme:dark){body{background:#1c1c1e;color:#f2f2f7}a{color:#6cb2ff}pre{background:#2a2a2d}small{color:#aaa}}</style></head><body>
+<p><a href="/">&larr; DriveHaven</a></p>
+<h1>Windows Fast Startup locked my drive: how to open it on a Mac</h1>
+<p>You used a drive on a Windows PC, plugged it into your Mac, and it is read-only, or will not open at all. The usual cause is a Windows feature called <strong>Fast Startup</strong>. It is on by default, and when you "shut down", Windows does not fully close the drive. It saves a snapshot so it can start faster, and leaves the drive marked as in use.</p>
+
+<h2>Why a Mac should not just force it open</h2>
+<p>Writing to a drive Windows left in that state can corrupt it, because Windows still thinks it owns the drive and will pick up where it left off. A careful driver opens such a drive read-only instead. That is the "locked" behaviour you are seeing, and it is protecting your files.</p>
+
+<h2>The fix (in Windows, about two minutes)</h2>
+<ol>
+<li><strong>Shut down fully once.</strong> On the Windows PC, hold <strong>Shift</strong> while you click <strong>Shut down</strong>. This closes everything properly. Then unplug the drive safely and try it on the Mac again.</li>
+<li><strong>Stop it happening again.</strong> In Windows open Control Panel, Power Options, "Choose what the power buttons do", "Change settings that are currently unavailable", and untick <strong>Turn on fast startup</strong>. Save.</li>
+<li><strong>Use "Safely remove hardware"</strong> in Windows before unplugging the drive.</li>
+</ol>
+<p>Restarting Windows (rather than shutting down) also closes the drive properly.</p>
+
+<h2>If you cannot get back to the Windows PC</h2>
+<p>You can still read the files on the Mac, and copy them off. Only writing is held back. If you must write, an advanced option exists to throw away Windows' saved snapshot. Anything the PC had left open and unsaved is lost, so use it only if you are sure.</p>
+
+<h2>How DriveHaven handles it</h2>
+<p>DriveHaven checks for this on every NTFS drive. If Windows left the drive hibernated, DriveHaven keeps it read-only and shows a notice telling you how to fix it in Windows, instead of forcing it open. If the drive is only marked "dirty" because it was unplugged unsafely, it repairs that and opens the drive for writing. All of this is in the <strong>free</strong> NTFS read and write.</p>
+<p><a href="https://github.com/drivehaven/drivehaven.github.io/releases/latest/download/DriveHaven.dmg"><strong>Download DriveHaven</strong></a> (free to download, macOS 13 or later) &nbsp;·&nbsp; <a href="ntfs-read-only-mac.html">All the ways to write to an NTFS drive on a Mac</a></p>
+<p><small>No telemetry, no subscription. The free tools need no account. Paid tools need the internet once, to activate. Payments are handled by Polar, who work out any tax at checkout.</small></p>
+<p><small><a href="index.html">DriveHaven home</a> &nbsp;·&nbsp; <a href="install.html">Install guide</a> &nbsp;·&nbsp; <a href="licence.html">Licence agreement</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy notice</a></small></p>
+<p><small>DriveHaven is a product of AgentPrime Ltd (England and Wales, company number 17073425).</small></p>
+</body></html>
