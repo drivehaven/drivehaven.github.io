@@ -1,0 +1,48 @@
+:root{--deep:#0C3B44;--sea:#35BBA4;--foam:#E8F3F1;--ink:#14272b;--muted:#51656a;--line:#d5e4e1;--link:#0a6f66;--bg:#fff;--card:#f4faf9;--tint:#e3f5f1}
+*{box-sizing:border-box}
+body{font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;max-width:48rem;margin:0 auto;padding:0 1.1rem 3rem;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+body:before{content:"";display:block;height:5px;margin:0 -1.1rem 1.6rem;background:linear-gradient(90deg,var(--deep) 0 70%,var(--sea) 70%)}
+h1{font-size:2.1rem;line-height:1.2;margin:.6rem 0 .6rem;letter-spacing:-.015em;color:var(--deep)}
+h1 img{max-width:100%;height:44px;width:auto}
+h2{font-size:1.45rem;line-height:1.25;margin:2.6rem 0 .6rem;padding-top:.4rem;color:var(--deep);letter-spacing:-.01em}
+h2:before{content:"";display:block;width:2.2rem;height:4px;border-radius:2px;background:var(--sea);margin-bottom:.7rem}
+h3{margin:1.6rem 0 .3rem;color:var(--deep)}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:2px}a:hover{text-decoration-thickness:2px}
+li{margin:.35rem 0}
+small{color:var(--muted);font-size:.86em;line-height:1.4}
+pre{background:var(--deep);color:var(--foam);padding:.9rem 1.1rem;border-radius:10px;overflow-x:auto;font-size:.9rem;line-height:1.5}
+code{background:var(--card);padding:.1em .35em;border-radius:5px;font-size:.92em}pre code{background:none;padding:0}
+.home{display:block;margin:0 0 1.2rem}.home img{display:block;height:30px;width:auto}
+p.back{margin:0 0 1.2rem}
+/* tables */
+table{width:100%;border-collapse:separate;border-spacing:0;margin:1.3rem 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.96rem;line-height:1.45;background:var(--bg)}
+th{background:var(--deep);color:#fff;text-align:left;font-weight:600;padding:.75rem .9rem;font-size:.9rem;letter-spacing:.01em}
+table.cmp th:nth-child(2){background:#0f5560;box-shadow:inset 0 -3px 0 var(--sea)}
+td{padding:.7rem .9rem;border-top:1px solid var(--line);vertical-align:top}
+tr:first-child td{border-top:0}
+td:first-child{font-weight:600;color:var(--deep);width:24%}
+tbody tr:nth-child(even) td,table tr:nth-child(even) td{background:#fafdfc}
+table.cmp td:nth-child(2){background:var(--tint)!important}
+td.p{white-space:nowrap;font-weight:600}
+td small{display:block;margin-top:.25rem}
+@media(max-width:640px){table{display:block;overflow-x:auto;white-space:normal}td:first-child{width:auto;min-width:7rem}td,th{min-width:9.5rem}}
+/* callouts */
+.set{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sea);border-radius:10px;padding:.9rem 1.1rem;margin:1.3rem 0}
+.pledge{padding:0;list-style:none}.pledge li{margin:.55rem 0;padding:.7rem 1rem .7rem 2.6rem;background:var(--card);border:1px solid var(--line);border-radius:10px;position:relative}
+.pledge li:before{content:"";position:absolute;left:1rem;top:1.05rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--sea)}
+blockquote{margin:1.2rem 0;padding:.7rem 1.1rem;border-left:5px solid var(--sea);background:var(--card);border-radius:0 10px 10px 0}
+hr{border:0;border-top:1px solid var(--line);margin:2.4rem 0}
+@media(prefers-color-scheme:dark){
+:root{--ink:#e6efee;--muted:#9db3b6;--line:#244249;--link:#5fd6c0;--bg:#0a1d21;--card:#10292f;--tint:#12363c}
+h1,h2,h3,td:first-child{color:#f1f8f7}
+body:before{background:linear-gradient(90deg,#17525c 0 70%,var(--sea) 70%)}
+th{background:#12414a}table.cmp th:nth-child(2){background:#17525c}
+tbody tr:nth-child(even) td,table tr:nth-child(even) td{background:#0d2428}
+pre{background:#051215;border:1px solid var(--line)}
+}
+
+td a[href*="polar.sh"]{display:inline-block;padding:.3rem .8rem;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-weight:600;font-size:.9rem}
+td a[href*="polar.sh"]:hover{background:#0f5560}
+p>strong>a[href$="DriveHaven.dmg"]{display:inline-block;padding:.65rem 1.2rem;border-radius:10px;background:var(--sea);color:var(--deep);text-decoration:none;font-weight:700;box-shadow:0 2px 0 var(--deep)}
+p>strong>a[href$="DriveHaven.dmg"]:hover{filter:brightness(1.06)}
+@media(prefers-color-scheme:dark){td a[href*="polar.sh"]{background:var(--sea);color:#06262c}}
